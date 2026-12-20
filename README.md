@@ -1,59 +1,49 @@
-# Portfolio
+# Gabriel Yarbi · Portfolio
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.8.
+Portfolio personal de **Gabriel Yarbi**, desarrollador Full Stack especializado en Angular.
+Muestra mis proyectos, empezando por **MyCatalog**: catálogos online para vendedores que hoy venden por WhatsApp.
 
-## Development server
+🔗 **Sitio:** 
 
-To start a local development server, run:
+## Stack
 
-```bash
-ng serve
-```
+- **Angular 21**: componentes standalone, signals y control flow (`@if`, `@for`)
+- **Prerender (SSG)**: todas las páginas se generan como HTML estático en el build, incluido el detalle de cada proyecto
+- **SCSS** con tokens de diseño propios
+- **TypeScript** en modo estricto
+- **Vercel** para el despliegue
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Estructura
 
-## Code scaffolding
+src/app/ 
+├── core/ 
+│ ├── layout/ 
+# header y footer 
+│ └── seo.ts # títulos y metadatos por página 
+├── data/ 
+# contenido tipado (proyectos) 
+├── models/ 
+# interfaces 
+├── pages/ 
+# home, proyectos, detalle, sobre mí, 404 
+└── shared/ 
+# componentes reutilizables (tarjeta de proyecto)
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+El contenido de los proyectos vive en `src/app/data/projects.data.ts`.
+Al agregar un proyecto nuevo, su página `/proyectos/:slug` se genera sola en el build.
 
-```bash
-ng generate component component-name
-```
+## Cómo correrlo
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Requiere Node.js 20.19 o superior.
 
 ```bash
-ng test
-```
+npm install
+npm start          # servidor de desarrollo en http://localhost:4200
+npm run build      # build de producción en dist/portfolio/browser
+Estado
+En desarrollo: el diseño se está construyendo por secciones.
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Contacto
+GitHub: @gabrielyarbideveloper
+LinkedIn: https://www.linkedin.com/in/gabriel-horacio-yarbi-185954211/
+Email:  gabrielyarbi17@gmail.com
