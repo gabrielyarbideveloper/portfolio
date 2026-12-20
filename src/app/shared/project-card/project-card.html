@@ -1,0 +1,11 @@
+<article class="project-card">
+  <img class="project-card-cover" [src]="project().cover" [alt]="project().title" />
+  <h2 class="project-card-title">{{ project().title }}</h2>
+  <p class="project-card-summary">{{ project().summary }}</p>
+  <p class="project-card-meta">{{ project().role }} · {{ project().period }}</p>
+  <ul class="project-card-stack">
+    @for (tech of project().stack; track tech) {
+      <li>{{ tech }}</li>
+    }
+  </ul>
+</article>

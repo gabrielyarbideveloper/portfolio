@@ -1,0 +1,8 @@
+<h1 class="projects-title">Proyectos</h1>
+<div class="projects-list">
+  @for (project of projects; track project.slug) {
+    <a class="projects-link" [routerLink]="['/proyectos', project.slug]">
+      <app-project-card [project]="project" />
+    </a>
+  }
+</div>

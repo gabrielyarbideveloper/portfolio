@@ -1,0 +1,29 @@
+@if (project(); as p) {
+  <article class="project-detail">
+    <h1 class="project-detail-title">{{ p.title }}</h1>
+    <img class="project-detail-cover" [src]="p.cover" [alt]="p.title" />
+    <p class="project-detail-summary">{{ p.summary }}</p>
+    <p class="project-detail-meta">{{ p.role }} · {{ p.period }}</p>
+    <ul class="project-detail-stack">
+      @for (tech of p.stack; track tech) {
+        <li>{{ tech }}</li>
+      }
+    </ul>
+    <ul class="project-detail-highlights">
+      @for (item of p.highlights; track item) {
+        <li>{{ item }}</li>
+      }
+    </ul>
+    @if (p.links) {
+      <ul class="project-detail-links">
+        @for (link of p.links; track link.url) {
+          <li><a [href]="link.url" target="_blank" rel="noopener">{{ link.label }}</a></li>
+        }
+      </ul>
+    }
+  </article>
+  <a class="project-detail-back" routerLink="/proyectos">Volver a proyectos</a>
+} @else {
+  <p class="project-detail-not-found">Proyecto no encontrado.</p>
+  <a class="project-detail-back" routerLink="/proyectos">Volver a proyectos</a>
+}
