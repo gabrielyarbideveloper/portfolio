@@ -1,11 +1,12 @@
 import { Component, computed, input } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { PROJECTS } from '../../data/projects.data';
+import { PROJECTS } from '@data/projects.data';
+import { Icon } from '@shared/icon/icon';
 
 @Component({
   selector: 'app-project-detail',
-  imports: [NgOptimizedImage, RouterLink],
+  imports: [NgOptimizedImage, RouterLink,Icon],
   templateUrl: './project-detail.html',
   styleUrl: './project-detail.scss',
 })

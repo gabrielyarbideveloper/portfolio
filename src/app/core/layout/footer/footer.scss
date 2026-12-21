@@ -1,0 +1,121 @@
+.footer-root {
+  --footer-arc-depth: clamp(48px, 7vw, 96px);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: var(--pf-space-9);
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pf-space-8);
+  padding-top: calc(var(--footer-arc-depth) + var(--pf-space-7));
+  padding-bottom: var(--pf-space-6);
+}
+
+/* Horizonte invertido: el borde inferior de un círculo enorme que cuelga desde arriba */
+.footer-horizon {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.footer-horizon::before,
+.footer-horizon::after {
+  content: '';
+  position: absolute;
+  bottom: calc(100% - var(--footer-arc-depth));
+  left: 50%;
+  width: max(320vw, 1400px);
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border-radius: 50%;
+}
+
+/* Glow hacia abajo, más suave que el del hero */
+.footer-horizon::before {
+  box-shadow:
+    0 4px 20px var(--pf-accent-glow),
+    0 20px 80px rgba(47, 123, 255, 0.2);
+}
+
+.footer-horizon::after {
+  border-bottom: 2px solid rgba(214, 230, 255, 0.8);
+  background: radial-gradient(circle at 50% 100%, #0c1b36 0%, var(--pf-bg) 18%);
+  box-shadow: inset 0 -12px 28px -10px var(--pf-accent);
+}
+
+/* El arco baja mientras el footer entra en pantalla. Sin soporte, queda quieto en su lugar */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .footer-horizon {
+      animation: footer-horizon-set linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+@keyframes footer-horizon-set {
+  from {
+    opacity: 0;
+    transform: translateY(-60%);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.footer-cta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pf-space-3);
+}
+
+.footer-title {
+  color: var(--pf-text-muted);
+  font-size: var(--pf-fs-lg);
+}
+
+.footer-email {
+  width: fit-content;
+  font-size: var(--pf-fs-xl);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  transition: color var(--pf-duration) var(--pf-ease);
+}
+
+.footer-email:hover {
+  color: var(--pf-accent-light);
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--pf-space-4);
+  color: var(--pf-text-subtle);
+  font-size: var(--pf-fs-sm);
+}
+
+.footer-links {
+  display: flex;
+  gap: var(--pf-space-5);
+}
+
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pf-space-1);
+  transition: color var(--pf-duration) var(--pf-ease);
+}
+
+.footer-link:hover {
+  color: var(--pf-text);
+}

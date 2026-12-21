@@ -74,13 +74,14 @@
   font-weight: 500;
 }
 
-.featured-project-link span {
+.featured-project-link app-icon {
   transition: transform var(--pf-duration) var(--pf-ease);
 }
 
-.featured-project-link:hover span {
+.featured-project-link:hover app-icon {
   transform: translateX(4px);
 }
+
 
 /* Celular inclinado, cortado por el borde inferior de la tarjeta */
 .featured-project-phone {

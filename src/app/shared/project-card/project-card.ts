@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
-import { Project } from '../../models/project.model';
+import { Project } from '@models/project.model';
 
 @Component({
   selector: 'app-project-card',

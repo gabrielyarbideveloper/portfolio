@@ -1,7 +1,99 @@
 .contact-root {
-  padding-block: var(--pf-space-9);
+  padding-block: var(--pf-space-9) 0;
 }
 
 .contact-title {
-  font-size: var(--pf-fs-2xl);
+  color: var(--pf-text-subtle);
+  font-size: var(--pf-fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.contact-lead {
+  max-width: 52ch;
+  margin-top: var(--pf-space-5);
+  color: var(--pf-text-muted);
+  font-size: var(--pf-fs-lg);
+}
+
+/* Subrayado que se dibuja de izquierda a derecha al hacer hover */
+.contact-email {
+  display: inline-block;
+  margin-top: var(--pf-space-7);
+  font-size: clamp(1.75rem, 1rem + 4vw, 4rem);
+  font-weight: 500;
+  line-height: var(--pf-lh-tight);
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
+  transition:
+    color var(--pf-duration) var(--pf-ease),
+    background-size var(--pf-duration-slow) var(--pf-ease-out);
+}
+
+.contact-email:hover {
+  color: var(--pf-accent-light);
+  background-size: 100% 2px;
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pf-space-3);
+  margin-top: var(--pf-space-6);
+}
+
+.contact-rows {
+  max-width: 900px;
+  margin: var(--pf-space-9) 0 0;
+  border-bottom: 1px solid var(--pf-border);
+}
+
+.contact-row {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  align-items: baseline;
+  gap: var(--pf-space-4);
+  padding-block: var(--pf-space-5);
+  border-top: 1px solid var(--pf-border);
+}
+
+.contact-label {
+  color: var(--pf-text-subtle);
+  font-size: var(--pf-fs-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.contact-value {
+  margin: 0;
+  color: var(--pf-text-muted);
+}
+
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pf-space-2);
+  color: var(--pf-text);
+  transition: color var(--pf-duration) var(--pf-ease);
+}
+
+.contact-link app-icon {
+  transition: transform var(--pf-duration) var(--pf-ease);
+}
+
+.contact-link:hover {
+  color: var(--pf-accent-light);
+}
+
+.contact-link:hover app-icon {
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 599px) {
+  .contact-row {
+    grid-template-columns: 1fr;
+    gap: var(--pf-space-2);
+  }
 }

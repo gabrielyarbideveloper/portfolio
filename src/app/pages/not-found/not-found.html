@@ -1,1 +1,13 @@
-<p>not-found works!</p>
+<section class="pf-container not-found-root">
+  <p class="not-found-code pf-accent-word pf-animate-in" aria-hidden="true">404</p>
+  <h1 class="not-found-title pf-animate-in" style="--pf-delay: 100ms">Esta página no existe.</h1>
+  <p class="not-found-text pf-animate-in" style="--pf-delay: 200ms">
+    Puede que el link esté mal escrito o que la página se haya movido.
+  </p>
+  <div class="not-found-actions pf-animate-in" style="--pf-delay: 300ms">
+    <a class="pf-button pf-button-primary" routerLink="/">
+      <app-icon name="arrow-left" /> Volver al inicio
+    </a>
+    <a class="pf-button pf-button-secondary" routerLink="/proyectos">Ver proyectos</a>
+  </div>
+</section>

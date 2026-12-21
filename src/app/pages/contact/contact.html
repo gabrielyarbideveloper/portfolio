@@ -1,3 +1,49 @@
 <section class="pf-container contact-root">
-  <h1 class="contact-title">Contacto</h1>
+    <h1 class="contact-title pf-animate-in">Contacto</h1>
+    <p class="contact-lead pf-animate-in" style="--pf-delay: 100ms">
+        Para búsquedas laborales o proyectos, el canal más rápido es el email.
+    </p>
+
+    <a class="contact-email pf-animate-in" style="--pf-delay: 200ms" [href]="'mailto:' + contact.email">
+        {{ contact.email }}
+    </a>
+
+    <div class="contact-actions pf-animate-in" style="--pf-delay: 300ms">
+        <a class="pf-button pf-button-primary" [href]="'mailto:' + contact.email">
+            Escribirme <app-icon name="arrow-right" />
+        </a>
+        <button type="button" class="pf-button pf-button-secondary" (click)="copyEmail()">
+            {{ copied() ? 'Email copiado' : 'Copiar email' }}
+        </button>
+    </div>
+    <p class="pf-visually-hidden" aria-live="polite">
+        {{ copied() ? 'Email copiado al portapapeles' : '' }}
+    </p>
+
+    <dl class="contact-rows pf-reveal">
+        <div class="contact-row">
+            <dt class="contact-label">LinkedIn</dt>
+            <dd class="contact-value">
+                <a class="contact-link" [href]="contact.linkedin" target="_blank" rel="noopener">
+                    {{ contact.linkedinHandle }} <app-icon name="arrow-up-right" />
+                </a>
+            </dd>
+        </div>
+        <div class="contact-row">
+            <dt class="contact-label">CV</dt>
+            <dd class="contact-value">
+                <a class="contact-link" [href]="contact.cvUrl" download>
+                    Descargar PDF <app-icon name="arrow-down" />
+                </a>
+            </dd>
+        </div>
+        <div class="contact-row">
+            <dt class="contact-label">Ubicación</dt>
+            <dd class="contact-value">{{ contact.location }} · Remoto</dd>
+        </div>
+        <div class="contact-row">
+            <dt class="contact-label">Zona horaria</dt>
+            <dd class="contact-value">UTC−3 (hora de Argentina)</dd>
+        </div>
+    </dl>
 </section>

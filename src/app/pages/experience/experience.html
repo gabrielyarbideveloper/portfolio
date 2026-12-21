@@ -1,3 +1,43 @@
 <section class="pf-container experience-root">
-  <h1 class="experience-title">Experiencia</h1>
+  <header class="experience-header pf-animate-in">
+    <h1 class="experience-title">Experiencia</h1>
+    <p class="experience-intro">
+      Más de 5 años desarrollando plataformas en producción: logística, sistemas públicos y un
+      producto propio.
+    </p>
+  </header>
+
+  <ol class="experience-list">
+    @for (job of jobs; track job.period) {
+      <li class="experience-item pf-reveal" [class.experience-item-current]="job.current">
+        <p class="experience-meta">{{ job.period }} · {{ job.location }}</p>
+        <h2 class="experience-role">
+          {{ job.role }} <span class="experience-company">· {{ job.company }}</span>
+        </h2>
+        @if (job.context) {
+          <p class="experience-context">{{ job.context }}</p>
+        }
+
+        <ul class="experience-highlights">
+          @for (item of job.highlights; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+
+        <ul class="experience-stack" aria-label="Tecnologías">
+          @for (tech of job.stack; track tech) {
+            <li class="experience-chip">{{ tech }}</li>
+          }
+        </ul>
+
+        @if (job.projectSlug; as slug) {
+          <a class="experience-case" [routerLink]="['/proyectos', slug]">
+            Ver caso de estudio <app-icon name="arrow-right" />
+          </a>
+        }
+      </li>
+    }
+  </ol>
+
+  <a class="pf-button pf-button-secondary experience-cv" href="/cv-gabriel-yarbi.pdf" download>Descargar CV en PDF</a>
 </section>

@@ -1,1 +1,43 @@
-<p>about works!</p>
+<section class="pf-container about-root">
+  <h1 class="about-title pf-animate-in">Sobre mí</h1>
+
+  <div class="about-bio pf-animate-in" style="--pf-delay: 100ms">
+    @for (paragraph of bio; track $index) {
+      <p>{{ paragraph }}</p>
+    }
+  </div>
+
+  <section class="about-section pf-reveal" aria-labelledby="about-skills-title">
+    <h2 id="about-skills-title" class="about-section-title">Skills</h2>
+    <dl class="about-rows">
+      @for (group of skills; track group.title) {
+        <div class="about-row">
+          <dt class="about-label">{{ group.title }}</dt>
+          <dd class="about-value">
+            <ul class="about-chips">
+              @for (skill of group.items; track skill) {
+                <li class="about-chip">{{ skill }}</li>
+              }
+            </ul>
+          </dd>
+        </div>
+      }
+    </dl>
+  </section>
+
+  <section class="about-section pf-reveal" aria-labelledby="about-facts-title">
+    <h2 id="about-facts-title" class="about-section-title">Formación e idiomas</h2>
+    <dl class="about-rows">
+      @for (fact of facts; track fact.label) {
+        <div class="about-row">
+          <dt class="about-label">{{ fact.label }}</dt>
+          <dd class="about-value about-value-text">{{ fact.value }}</dd>
+        </div>
+      }
+    </dl>
+  </section>
+
+  <a class="pf-button pf-button-primary about-cta" routerLink="/contacto">
+    Hablemos <app-icon name="arrow-right" />
+  </a>
+</section>

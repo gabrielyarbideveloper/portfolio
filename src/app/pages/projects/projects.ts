@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ProjectCard } from '../../shared/project-card/project-card';
-import { PROJECTS } from '../../data/projects.data';
+import { ProjectCard } from '@shared/project-card/project-card';
+import { PROJECTS } from '@data/projects.data';
 
 @Component({
   selector: 'app-projects',
@@ -10,5 +10,5 @@ import { PROJECTS } from '../../data/projects.data';
   styleUrl: './projects.scss',
 })
 export class Projects {
-  projects = PROJECTS;
+  protected readonly projects = PROJECTS
 }

@@ -1,7 +1,7 @@
 @if (project(); as p) {
 <article class="pf-container project-detail">
     <a class="project-detail-back" routerLink="/proyectos">
-        <span aria-hidden="true">←</span> Proyectos
+        <app-icon name="arrow-left" /> Proyectos
     </a>
 
     <header class="project-detail-header">
@@ -13,8 +13,8 @@
         @if (p.links; as links) {
         <div class="project-detail-links pf-animate-in" style="--pf-delay: 200ms">
             @for (link of links; track link.url) {
-            <a class="project-detail-link" [href]="link.url" target="_blank" rel="noopener">
-                {{ link.label }} <span aria-hidden="true">↗</span>
+            <a class="pf-button pf-button-primary" [href]="link.url" target="_blank" rel="noopener">
+                {{ link.label }} <app-icon name="arrow-up-right" />
             </a>
             }
         </div>
@@ -59,7 +59,7 @@
 <section class="pf-container project-detail-empty">
     <h1 class="project-detail-title">Proyecto no encontrado</h1>
     <a class="project-detail-back" routerLink="/proyectos">
-        <span aria-hidden="true">←</span> Volver a proyectos
+       <app-icon name="arrow-left" /> Volver a proyectos
     </a>
 </section>
 }
