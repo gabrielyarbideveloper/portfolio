@@ -3,11 +3,12 @@ import { Meta, Title } from '@angular/platform-browser';
 import { ActivatedRouteSnapshot, Data, RouterStateSnapshot, TitleStrategy } from '@angular/router';
 
 const SITE_NAME = 'Gabriel Yarbi';
-const SITE_URL = 'https://gabrielyarbi.dev';
+const SITE_URL = 'https://gabrielyarbi-dev.vercel.app';
 const DEFAULT_TITLE = `${SITE_NAME} · Desarrollador Full Stack`;
 const DEFAULT_DESCRIPTION =
   'Desarrollador Full Stack con más de 5 años construyendo plataformas web en producción. Creador de MyCatalog.';
 const OG_IMAGE = `${SITE_URL}/og-image.png`;
+const OG_IMAGE_ALT = 'Gabriel Yarbi, desarrollador Full Stack: convierto problemas reales en soluciones digitales.';
 
 @Injectable({ providedIn: 'root' })
 export class SeoTitleStrategy extends TitleStrategy {
@@ -31,7 +32,15 @@ export class SeoTitleStrategy extends TitleStrategy {
     this.meta.updateTag({ property: 'og:site_name', content: SITE_NAME });
     this.meta.updateTag({ property: 'og:locale', content: 'es_AR' });
     this.meta.updateTag({ property: 'og:image', content: OG_IMAGE });
+    this.meta.updateTag({ property: 'og:image:width', content: '1200' });
+    this.meta.updateTag({ property: 'og:image:height', content: '630' });
+    this.meta.updateTag({ property: 'og:image:alt', content: OG_IMAGE_ALT });
     this.meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
+    this.meta.updateTag({ name: 'twitter:title', content: title });
+    this.meta.updateTag({ name: 'twitter:description', content: description });
+    this.meta.updateTag({ name: 'twitter:image', content: OG_IMAGE });
+    this.meta.updateTag({ name: 'twitter:image:alt', content: OG_IMAGE_ALT });
+
 
     if (data['robots']) {
       this.meta.updateTag({ name: 'robots', content: data['robots'] });
