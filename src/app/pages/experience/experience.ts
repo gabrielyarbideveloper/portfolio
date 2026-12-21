@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { EXPERIENCE } from '@data/experience.data';
+import { CONTACT } from '@data/profile.data';
 import { Icon } from '@shared/icon/icon';
 
 @Component({
@@ -11,4 +12,6 @@ import { Icon } from '@shared/icon/icon';
 })
 export class Experience {
   protected readonly jobs = EXPERIENCE;
+  protected readonly cvUrl = CONTACT.cvUrl;
 }
+

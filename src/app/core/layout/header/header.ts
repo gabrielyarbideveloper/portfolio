@@ -1,5 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { CONTACT } from '@data/profile.data';
 
 interface NavItem {
   label: string;
@@ -13,7 +14,9 @@ interface NavItem {
   styleUrl: './header.scss',
 })
 export class Header {
+  protected readonly cvUrl = CONTACT.cvUrl;
   protected readonly navItems: NavItem[] = [
+
     { label: 'Proyectos', path: '/proyectos' },
     { label: 'Experiencia', path: '/experiencia' },
     { label: 'Sobre mí', path: '/sobre-mi' },

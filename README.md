@@ -19,13 +19,14 @@ src/app/
 ├── core/
 │   ├── layout/     # header y footer
 │   └── seo.ts      # títulos y metadatos por página
-├── data/           # contenido tipado (proyectos)
+├── data/           # contenido tipado: perfil, experiencia y proyectos
 ├── models/         # interfaces
 ├── pages/          # home, proyectos, detalle, experiencia, sobre mí, contacto, 404
-└── shared/         # componentes reutilizables (tarjeta de proyecto)
+└── shared/         # componentes reutilizables: tarjetas de proyecto e íconos
 ```
 
 El contenido de los proyectos vive en `src/app/data/projects.data.ts`.
+Los datos de contacto (email, LinkedIn y ruta del CV) viven en `CONTACT`, en `src/app/data/profile.data.ts`.
 Al agregar un proyecto nuevo, su página `/proyectos/:slug` se genera sola en el build.
 
 ## Cómo correrlo
@@ -37,10 +38,6 @@ npm install
 npm start          # servidor de desarrollo en http://localhost:4200
 npm run build      # build de producción en dist/portfolio/browser
 ```
-
-## Estado
-
-En desarrollo: el diseño se está construyendo por secciones.
 
 ## Contacto
 

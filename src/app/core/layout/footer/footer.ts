@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { CONTACT } from '@data/profile.data';
 import { Icon } from '@shared/icon/icon';
 
 interface FooterLink {
@@ -13,12 +14,12 @@ interface FooterLink {
   styleUrl: './footer.scss',
 })
 export class Footer {
-  protected readonly email = 'gabrielyarbi.developer@gmail.com';
+  protected readonly email = CONTACT.email;
   protected readonly emailChars = [...this.email];
   protected readonly year = new Date().getFullYear();
 
   protected readonly links: FooterLink[] = [
-    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/gabriel-horacio-yarbi-185954211' },
+    { label: 'LinkedIn', url: CONTACT.linkedin },
     { label: 'MyCatalog', url: 'https://www.mycatalog.com.ar' },
   ];
 }
