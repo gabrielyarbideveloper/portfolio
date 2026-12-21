@@ -10,6 +10,8 @@ import { Icon } from '@shared/icon/icon';
 })
 export class Contact {
   protected readonly contact = CONTACT;
+  protected readonly emailChars = [...CONTACT.email];
+
   protected readonly copied = signal(false);
   private resetTimer?: ReturnType<typeof setTimeout>;
 

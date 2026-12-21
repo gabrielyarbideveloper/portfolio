@@ -1,23 +1,30 @@
 <footer class="footer-root">
-  <div class="footer-horizon" aria-hidden="true"></div>
-
-  <div class="pf-container footer-inner">
-    <div class="footer-cta">
-      <p class="footer-title">¿Hablamos?</p>
-      <a class="footer-email" [href]="'mailto:' + email">{{ email }}</a>
+    <div class="footer-sky" aria-hidden="true">
+        <div class="footer-horizon"></div>
     </div>
 
-    <div class="footer-bottom">
-      <p class="footer-copy">© {{ year }} Gabriel Yarbi · San Salvador de Jujuy, Argentina</p>
-      <ul class="footer-links">
-        @for (link of links; track link.url) {
-          <li>
-            <a class="footer-link" [href]="link.url" target="_blank" rel="noopener">
-              {{ link.label }} <app-icon name="arrow-up-right" />
+
+    <div class="pf-container footer-inner">
+        <div class="footer-cta">
+            <p class="footer-title">¿Hablamos?</p>
+            <a class="footer-email" [href]="'mailto:' + email" [attr.aria-label]="email">
+                <span aria-hidden="true">@for (char of emailChars; track $index) {<span class="footer-email-char"
+                        [style.--i]="$index">{{ char }}</span>}</span>
             </a>
-          </li>
-        }
-      </ul>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p class="footer-copy">© {{ year }} Gabriel Yarbi · San Salvador de Jujuy, Argentina</p>
+            <ul class="footer-links">
+                @for (link of links; track link.url) {
+                <li>
+                    <a class="footer-link" [href]="link.url" target="_blank" rel="noopener">
+                        {{ link.label }} <app-icon name="arrow-up-right" />
+                    </a>
+                </li>
+                }
+            </ul>
+        </div>
     </div>
-  </div>
 </footer>

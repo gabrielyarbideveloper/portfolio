@@ -1,12 +1,15 @@
 <section class="pf-container contact-root">
     <h1 class="contact-title pf-animate-in">Contacto</h1>
     <p class="contact-lead pf-animate-in" style="--pf-delay: 100ms">
-        Para búsquedas laborales o proyectos, el canal más rápido es el email.
+        ¿Tenés una búsqueda o un proyecto en mente? Escribime y lo charlamos.
     </p>
 
-    <a class="contact-email pf-animate-in" style="--pf-delay: 200ms" [href]="'mailto:' + contact.email">
-        {{ contact.email }}
+    <a class="contact-email pf-animate-in" style="--pf-delay: 200ms" [href]="'mailto:' + contact.email"
+        [attr.aria-label]="contact.email">
+        <span class="contact-email-chars" aria-hidden="true">@for (char of emailChars; track $index) {<span
+                class="contact-email-char" [style.--i]="$index">{{ char }}</span>}</span>
     </a>
+
 
     <div class="contact-actions pf-animate-in" style="--pf-delay: 300ms">
         <a class="pf-button pf-button-primary" [href]="'mailto:' + contact.email">

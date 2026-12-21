@@ -4,7 +4,9 @@
   flex-direction: column;
   min-height: calc(100dvh - var(--pf-header-height));
   padding-top: var(--pf-space-9);
-  overflow: hidden;
+  overflow: clip;
+  view-timeline: --home-hero;
+
 }
 
 .home-hero-inner {
@@ -142,6 +144,25 @@
 
   to {
     opacity: 0.55;
+  }
+}
+/* Al salir del hero, el arco se hunde y se apaga. Sin soporte o con movimiento reducido, queda quieto */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .home-hero-horizon {
+      animation:
+        home-horizon-rise 1.4s var(--pf-ease-out) 300ms both,
+        home-horizon-set linear both;
+      animation-timeline: auto, --home-hero;
+      animation-range: normal, exit 0% exit 100%;
+    }
+  }
+}
+
+@keyframes home-horizon-set {
+  to {
+    translate: 0 50%;
+    filter: brightness(0.4);
   }
 }
 

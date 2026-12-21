@@ -14,6 +14,7 @@ interface FooterLink {
 })
 export class Footer {
   protected readonly email = 'gabrielyarbi.developer@gmail.com';
+  protected readonly emailChars = [...this.email];
   protected readonly year = new Date().getFullYear();
 
   protected readonly links: FooterLink[] = [
