@@ -1,0 +1,202 @@
+.home-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100dvh - var(--pf-header-height));
+  padding-top: var(--pf-space-9);
+  overflow: hidden;
+}
+
+.home-hero-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--pf-space-5);
+  text-align: center;
+}
+
+.home-hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pf-space-2);
+  padding: var(--pf-space-2) var(--pf-space-4);
+  border: 1px solid var(--pf-border-strong);
+  border-radius: var(--pf-radius-pill);
+  background: var(--pf-surface);
+  font-size: var(--pf-fs-xs);
+}
+
+.home-hero-tag-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--pf-accent);
+  box-shadow: 0 0 10px var(--pf-accent-glow);
+}
+
+.home-hero-title {
+  max-width: 22ch;
+  font-size: var(--pf-fs-display);
+  text-wrap: balance;
+}
+
+.home-hero-subtitle {
+  max-width: 60ch;
+  color: var(--pf-text-muted);
+  font-size: var(--pf-fs-lg);
+}
+
+.home-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--pf-space-4);
+  margin-top: var(--pf-space-2);
+}
+
+.home-hero-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pf-space-2);
+  min-height: 52px;
+  padding-inline: var(--pf-space-6);
+  border-radius: var(--pf-radius-pill);
+  font-weight: 500;
+  transition:
+    background-color var(--pf-duration) var(--pf-ease),
+    border-color var(--pf-duration) var(--pf-ease),
+    transform var(--pf-duration) var(--pf-ease);
+}
+
+.home-hero-button:hover {
+  transform: translateY(-1px);
+}
+
+.home-hero-button-primary {
+  background: var(--pf-text);
+  color: var(--pf-on-light);
+}
+
+.home-hero-button-primary:hover {
+  background: #fff;
+}
+
+.home-hero-button-secondary {
+  border: 1px solid var(--pf-text-muted);
+}
+
+.home-hero-button-secondary:hover {
+  border-color: var(--pf-text);
+}
+
+.home-hero-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: var(--pf-space-6) 0 0;
+}
+
+.home-hero-metric {
+  padding-inline: var(--pf-space-7);
+}
+
+.home-hero-metric + .home-hero-metric {
+  border-left: 1px solid var(--pf-border-strong);
+}
+
+.home-hero-metric-value {
+  font-size: var(--pf-fs-lg);
+  font-weight: 500;
+}
+
+.home-hero-metric-label {
+  margin: 0;
+  color: var(--pf-text-subtle);
+  font-size: var(--pf-fs-sm);
+}
+
+/* Horizonte: solo se ve el borde superior de un círculo enorme */
+.home-hero-horizon {
+  position: relative;
+  flex: 1 0 clamp(160px, 22vw, 280px);
+  margin-top: var(--pf-space-8);
+  pointer-events: none;
+  animation: home-horizon-rise 1.4s var(--pf-ease-out) 300ms both;
+}
+
+.home-hero-horizon::before,
+.home-hero-horizon::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: max(320vw, 1400px);
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border-radius: 50%;
+}
+
+/* Glow exterior: "respira" animando solo la opacidad */
+.home-hero-horizon::before {
+  box-shadow:
+    0 -4px 24px var(--pf-accent-glow),
+    0 -24px 90px rgba(47, 123, 255, 0.28);
+  animation: home-horizon-breathe 6s ease-in-out 1.7s infinite alternate;
+}
+
+/* Línea de luz y superficie del planeta */
+.home-hero-horizon::after {
+  border-top: 2px solid #d6e6ff;
+  background: radial-gradient(circle at 50% 0%, #0c1b36 0%, var(--pf-bg) 18%);
+  box-shadow: inset 0 12px 28px -10px var(--pf-accent);
+}
+
+@keyframes home-horizon-rise {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes home-horizon-breathe {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero-horizon,
+  .home-hero-horizon::before {
+    animation: none;
+  }
+}
+.home-featured {
+  padding-block: var(--pf-space-9);
+}
+
+
+@media (max-width: 599px) {
+  .home-hero {
+    padding-top: var(--pf-space-8);
+  }
+
+  .home-hero-metrics {
+    flex-direction: column;
+    gap: var(--pf-space-4);
+  }
+
+  .home-hero-metric + .home-hero-metric {
+    border-left: 0;
+  }
+}

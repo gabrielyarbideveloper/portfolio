@@ -1,8 +1,18 @@
-<h1 class="projects-title">Proyectos</h1>
-<div class="projects-list">
-  @for (project of projects; track project.slug) {
-    <a class="projects-link" [routerLink]="['/proyectos', project.slug]">
-      <app-project-card [project]="project" />
-    </a>
-  }
-</div>
+<section class="pf-container projects-root">
+  <header class="projects-header pf-animate-in">
+    <h1 class="projects-title">Proyectos</h1>
+    <p class="projects-intro">
+      Productos que diseñé y desarrollé de punta a punta, del modelo de datos a la interfaz.
+    </p>
+  </header>
+
+  <ul class="projects-list">
+    @for (project of projects; track project.slug) {
+      <li class="pf-reveal">
+        <a class="projects-link" [routerLink]="['/proyectos', project.slug]">
+          <app-project-card [project]="project" />
+        </a>
+      </li>
+    }
+  </ul>
+</section>

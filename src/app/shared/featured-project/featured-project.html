@@ -1,0 +1,32 @@
+<article class="featured-project pf-reveal">
+  <div class="featured-project-content">
+    <p class="featured-project-eyebrow">
+      <span class="featured-project-dot" aria-hidden="true"></span>
+      Proyecto destacado
+    </p>
+    <h2 class="featured-project-title" [style.view-transition-name]="'project-title-' + project().slug">
+      {{ project().title }}
+    </h2>
+    <p class="featured-project-summary">{{ project().summary }}</p>
+    <ul class="featured-project-stack" aria-label="Tecnologías">
+      @for (tech of mainStack(); track tech) {
+        <li class="featured-project-chip">{{ tech }}</li>
+      }
+    </ul>
+    <a class="featured-project-link" [routerLink]="['/proyectos', project().slug]">
+      Ver proyecto <span aria-hidden="true">→</span>
+    </a>
+  </div>
+
+  @if (project().screenshot; as shot) {
+    <div class="featured-project-phone">
+      <img
+        class="featured-project-screen"
+        [ngSrc]="shot.src"
+        [alt]="shot.alt"
+        [width]="shot.width"
+        [height]="shot.height"
+      />
+    </div>
+  }
+</article>

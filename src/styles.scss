@@ -60,6 +60,9 @@
   /* Movimiento */
   --pf-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --pf-duration: 220ms;
+    --pf-duration-slow: 700ms;
+  --pf-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
 }
 
 /* Base */
@@ -173,6 +176,41 @@ ol {
   border: 0;
 }
 
+/* Animaciones */
+@keyframes pf-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Entrada al cargar. Retraso por elemento: style="--pf-delay: 120ms" */
+.pf-animate-in {
+  animation: pf-fade-up var(--pf-duration-slow) var(--pf-ease-out) both;
+  animation-delay: var(--pf-delay, 0ms);
+}
+
+/* Aparición al hacer scroll, solo en navegadores que lo soportan */
+@supports (animation-timeline: view()) {
+  .pf-reveal {
+    animation: pf-fade-up linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 25%;
+  }
+  /* Transiciones entre páginas (withViewTransitions) */
+::view-transition-group(*) {
+  animation-duration: 500ms;
+  animation-timing-function: var(--pf-ease-out);
+}
+
+}
+
+
 /* Accesibilidad: sin animaciones si el usuario lo pide */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -186,4 +224,14 @@ ol {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+    .pf-animate-in,
+  .pf-reveal {
+    animation: none !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
 }

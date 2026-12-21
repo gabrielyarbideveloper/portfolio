@@ -1,7 +1,25 @@
-<header class="header-root">
-  <nav class="header-nav">
-    <a class="header-link" routerLink="/" routerLinkActive="header-link-active" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
-    <a class="header-link" routerLink="/proyectos" routerLinkActive="header-link-active">Proyectos</a>
-    <a class="header-link" routerLink="/sobre-mi" routerLinkActive="header-link-active">Sobre mí</a>
-  </nav>
+<header class="header-root" [class.header-root-open]="menuOpen()">
+    <div class="pf-container header-inner">
+        <a class="header-brand" routerLink="/" (click)="closeMenu()">Gabriel Yarbi</a>
+
+        <button type="button" class="header-toggle" aria-controls="header-menu" [attr.aria-expanded]="menuOpen()"
+            [attr.aria-label]="menuOpen() ? 'Cerrar menú' : 'Abrir menú'" (click)="toggleMenu()">
+            <span class="header-toggle-bar" aria-hidden="true"></span>
+            <span class="header-toggle-bar" aria-hidden="true"></span>
+        </button>
+
+        <div id="header-menu" class="header-menu">
+            <nav class="header-nav" aria-label="Principal">
+                <ul class="header-list">
+                    @for (item of navItems; track item.path) {
+                    <li>
+                        <a class="header-link" [routerLink]="item.path" routerLinkActive="header-link-active"
+                            ariaCurrentWhenActive="page" (click)="closeMenu()">{{ item.label }}</a>
+                    </li>
+                    }
+                </ul>
+            </nav>
+            <a class="header-cv" href="/cv-gabriel-yarbi.pdf" download>Descargar CV</a>
+        </div>
+    </div>
 </header>

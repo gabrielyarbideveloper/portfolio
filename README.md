@@ -3,7 +3,7 @@
 Portfolio personal de **Gabriel Yarbi**, desarrollador Full Stack especializado en Angular.
 Muestra mis proyectos, empezando por **MyCatalog**: catálogos online para vendedores que hoy venden por WhatsApp.
 
-🔗 **Sitio:** 
+**Sitio:** 
 
 ## Stack
 
@@ -14,20 +14,16 @@ Muestra mis proyectos, empezando por **MyCatalog**: catálogos online para vende
 - **Vercel** para el despliegue
 
 ## Estructura
-
-src/app/ 
-├── core/ 
-│ ├── layout/ 
-# header y footer 
-│ └── seo.ts # títulos y metadatos por página 
-├── data/ 
-# contenido tipado (proyectos) 
-├── models/ 
-# interfaces 
-├── pages/ 
-# home, proyectos, detalle, sobre mí, 404 
-└── shared/ 
-# componentes reutilizables (tarjeta de proyecto)
+```
+src/app/
+├── core/
+│   ├── layout/     # header y footer
+│   └── seo.ts      # títulos y metadatos por página
+├── data/           # contenido tipado (proyectos)
+├── models/         # interfaces
+├── pages/          # home, proyectos, detalle, experiencia, sobre mí, contacto, 404
+└── shared/         # componentes reutilizables (tarjeta de proyecto)
+```
 
 El contenido de los proyectos vive en `src/app/data/projects.data.ts`.
 Al agregar un proyecto nuevo, su página `/proyectos/:slug` se genera sola en el build.
@@ -40,10 +36,14 @@ Requiere Node.js 20.19 o superior.
 npm install
 npm start          # servidor de desarrollo en http://localhost:4200
 npm run build      # build de producción en dist/portfolio/browser
-Estado
+```
+
+## Estado
+
 En desarrollo: el diseño se está construyendo por secciones.
 
-Contacto
-GitHub: @gabrielyarbideveloper
-LinkedIn: https://www.linkedin.com/in/gabriel-horacio-yarbi-185954211/
-Email:  gabrielyarbi17@gmail.com
+## Contacto
+
+- GitHub: [@gabrielyarbideveloper](https://github.com/gabrielyarbideveloper)
+- LinkedIn: [Gabriel Horacio Yarbi](https://www.linkedin.com/in/gabriel-horacio-yarbi-185954211/)
+- Email: [gabrielyarbi.developer@gmail.com](mailto:gabrielyarbi.developer@gmail.com)

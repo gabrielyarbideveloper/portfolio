@@ -1,29 +1,65 @@
 @if (project(); as p) {
-  <article class="project-detail">
-    <h1 class="project-detail-title">{{ p.title }}</h1>
-    <img class="project-detail-cover" [src]="p.cover" [alt]="p.title" />
-    <p class="project-detail-summary">{{ p.summary }}</p>
-    <p class="project-detail-meta">{{ p.role }} · {{ p.period }}</p>
-    <ul class="project-detail-stack">
-      @for (tech of p.stack; track tech) {
-        <li>{{ tech }}</li>
-      }
-    </ul>
-    <ul class="project-detail-highlights">
-      @for (item of p.highlights; track item) {
-        <li>{{ item }}</li>
-      }
-    </ul>
-    @if (p.links) {
-      <ul class="project-detail-links">
-        @for (link of p.links; track link.url) {
-          <li><a [href]="link.url" target="_blank" rel="noopener">{{ link.label }}</a></li>
+<article class="pf-container project-detail">
+    <a class="project-detail-back" routerLink="/proyectos">
+        <span aria-hidden="true">←</span> Proyectos
+    </a>
+
+    <header class="project-detail-header">
+        <p class="project-detail-meta pf-animate-in">{{ p.role }} · {{ p.period }}</p>
+        <h1 class="project-detail-title" [style.view-transition-name]="'project-title-' + p.slug">
+            {{ p.title }}
+        </h1>
+        <p class="project-detail-summary pf-animate-in" style="--pf-delay: 100ms">{{ p.summary }}</p>
+        @if (p.links; as links) {
+        <div class="project-detail-links pf-animate-in" style="--pf-delay: 200ms">
+            @for (link of links; track link.url) {
+            <a class="project-detail-link" [href]="link.url" target="_blank" rel="noopener">
+                {{ link.label }} <span aria-hidden="true">↗</span>
+            </a>
+            }
+        </div>
         }
-      </ul>
-    }
-  </article>
-  <a class="project-detail-back" routerLink="/proyectos">Volver a proyectos</a>
+    </header>
+
+    <figure class="project-detail-media">
+        <img class="project-detail-cover" [ngSrc]="p.cover.src" [alt]="p.cover.alt" [width]="p.cover.width"
+            [height]="p.cover.height" [style.view-transition-name]="'project-cover-' + p.slug" priority />
+    </figure>
+
+    <div class="project-detail-body">
+        <aside class="project-detail-aside">
+            <h2 class="project-detail-label">Stack</h2>
+            <ul class="project-detail-stack">
+                @for (tech of p.stack; track tech) {
+                <li class="project-detail-chip">{{ tech }}</li>
+                }
+            </ul>
+        </aside>
+
+        <div class="project-detail-content">
+            @for (section of p.sections; track section.title) {
+            <section class="project-detail-section pf-reveal">
+                <h2 class="project-detail-section-title">{{ section.title }}</h2>
+                <p class="project-detail-section-body">{{ section.body }}</p>
+            </section>
+            }
+
+            <section class="project-detail-section pf-reveal">
+                <h2 class="project-detail-section-title">Qué hice</h2>
+                <ul class="project-detail-highlights">
+                    @for (item of p.highlights; track item) {
+                    <li>{{ item }}</li>
+                    }
+                </ul>
+            </section>
+        </div>
+    </div>
+</article>
 } @else {
-  <p class="project-detail-not-found">Proyecto no encontrado.</p>
-  <a class="project-detail-back" routerLink="/proyectos">Volver a proyectos</a>
+<section class="pf-container project-detail-empty">
+    <h1 class="project-detail-title">Proyecto no encontrado</h1>
+    <a class="project-detail-back" routerLink="/proyectos">
+        <span aria-hidden="true">←</span> Volver a proyectos
+    </a>
+</section>
 }

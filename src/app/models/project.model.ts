@@ -3,6 +3,18 @@ export interface ProjectLink {
   url: string;
 }
 
+export interface ProjectImage {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+export interface ProjectSection {
+  title: string;
+  body: string;
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -11,6 +23,9 @@ export interface Project {
   period: string;
   stack: string[];
   highlights: string[];
+  sections: ProjectSection[];
+  cover: ProjectImage;
+  screenshot?: ProjectImage;
   links?: ProjectLink[];
-  cover: string;
+  featured?: boolean;
 }

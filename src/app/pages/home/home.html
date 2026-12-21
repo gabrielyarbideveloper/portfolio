@@ -1,1 +1,39 @@
-<p>home works!</p>
+<section class="home-hero" aria-labelledby="home-hero-title">
+  <div class="pf-container home-hero-inner">
+    <p class="home-hero-tag pf-animate-in">
+      <span class="home-hero-tag-dot" aria-hidden="true"></span>
+      Desarrollador Full Stack · Angular
+    </p>
+
+    <h1 id="home-hero-title" class="home-hero-title pf-animate-in" style="--pf-delay: 100ms">
+      Convierto problemas reales en <span class="pf-accent-word">soluciones</span> digitales.
+    </h1>
+
+    <p class="home-hero-subtitle pf-animate-in" style="--pf-delay: 200ms">
+      Diseño y desarrollo aplicaciones web de punta a punta, desde la idea hasta producción.
+    </p>
+
+    <div class="home-hero-actions pf-animate-in" style="--pf-delay: 300ms">
+      <a class="home-hero-button home-hero-button-primary" routerLink="/proyectos">
+        Ver proyectos <span aria-hidden="true">→</span>
+      </a>
+      <a class="home-hero-button home-hero-button-secondary" routerLink="/contacto">Contactarme</a>
+    </div>
+
+    <dl class="home-hero-metrics pf-animate-in" style="--pf-delay: 400ms">
+      @for (metric of metrics; track metric.value) {
+        <div class="home-hero-metric">
+          <dt class="home-hero-metric-value">{{ metric.value }}</dt>
+          <dd class="home-hero-metric-label">{{ metric.label }}</dd>
+        </div>
+      }
+    </dl>
+  </div>
+
+  <div class="home-hero-horizon" aria-hidden="true"></div>
+</section>
+@if (featured; as project) {
+  <section class="pf-container home-featured" aria-label="Proyecto destacado">
+    <app-featured-project [project]="project" />
+  </section>
+}
