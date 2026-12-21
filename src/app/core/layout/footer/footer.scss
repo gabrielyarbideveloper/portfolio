@@ -60,11 +60,16 @@
 /* El arco baja mientras el footer entra en pantalla. Sin soporte, queda quieto en su lugar */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .footer-horizon {
-      animation: footer-horizon-set linear both;
-      animation-timeline: --footer;
-      animation-range: entry 0% entry 100%;
-    }
+   /* Timeline y range antes del name: con CSS minificado, Angular no renombra
+   un animation-name que queda primero en la regla */
+  .footer-horizon {
+    animation-timeline: --footer;
+    animation-range: entry 0% entry 100%;
+    animation-name: footer-horizon-set;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+  }
+
   }
 }
 
@@ -81,13 +86,6 @@
   }
 }
 
-@keyframes footer-email-arrive {
-  from {
-    translate: 0 24px;
-    filter: blur(8px) opacity(0);
-  }
-}
-
 .footer-email-char {
   display: inline-block;
 }
@@ -99,12 +97,15 @@
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .footer-email-char {
-      animation: footer-char-land linear both;
-      animation-timeline: --footer;
-      animation-range:
-        entry calc(15% + var(--i) * 1%)
-        entry calc(60% + var(--i) * 1.2%);
-    }
+  animation-timeline: --footer;
+  animation-range:
+    entry calc(15% + var(--i) * 1%)
+    entry calc(60% + var(--i) * 1.2%);
+  animation-name: footer-char-land;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+
   }
 }
 

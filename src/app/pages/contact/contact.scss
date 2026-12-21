@@ -23,6 +23,7 @@
 .contact-email {
   display: inline-block;
   margin-top: var(--pf-space-7);
+  view-timeline: --contact-email;
   font-size: clamp(1.75rem, 1rem + 4vw, 4rem);
   font-weight: 500;
   line-height: var(--pf-lh-tight);
@@ -38,9 +39,6 @@
   color: var(--pf-accent-light);
   background-size: 100% 2px;
 }
-.contact-email {
-  view-timeline: --contact-email;
-}
 
 /* Cada letra necesita ser inline-block para poder moverse y girar */
 .contact-email-char {
@@ -53,13 +51,16 @@
 /* Las letras caen escalonadas mientras el email se acerca al header */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .contact-email-char {
-      animation: contact-char-fall linear both;
-      animation-timeline: --contact-email;
-      animation-range:
-        exit calc(-160px + var(--i) * 1.6%)
-        exit calc(45% + var(--i) * 1.7%);
-    }
+   .contact-email-char {
+  animation-timeline: --contact-email;
+  animation-range:
+    exit calc(-160px + var(--i) * 1.6%)
+    exit calc(45% + var(--i) * 1.7%);
+  animation-name: contact-char-fall;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+
   }
 }
 
@@ -74,15 +75,6 @@
     translate: 0 calc(35vh + var(--i) * 0.5vh);
     rotate: var(--tilt);
     filter: blur(3px);
-  }
-}
-
-
-
-@keyframes contact-email-leave {
-  to {
-    translate: 0 -24px;
-    filter: blur(8px) opacity(0);
   }
 }
 

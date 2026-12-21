@@ -146,18 +146,20 @@
     opacity: 0.55;
   }
 }
-/* Al salir del hero, el arco se hunde y se apaga. Sin soporte o con movimiento reducido, queda quieto */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .home-hero-horizon {
-      animation:
-        home-horizon-rise 1.4s var(--pf-ease-out) 300ms both,
-        home-horizon-set linear both;
       animation-timeline: auto, --home-hero;
       animation-range: normal, exit 0% exit 100%;
+      animation-name: home-horizon-rise, home-horizon-set;
+      animation-duration: 1.4s, auto;
+      animation-timing-function: var(--pf-ease-out), linear;
+      animation-delay: 300ms, 0s;
+      animation-fill-mode: both;
     }
   }
 }
+
 
 @keyframes home-horizon-set {
   to {
